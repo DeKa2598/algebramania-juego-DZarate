@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>ÁlgebraManía - Juego</title>
+<style>
+body { font-family: Arial; text-align: center; }
+.board { display: grid; grid-template-columns: repeat(10, 50px); gap: 5px; justify-content: center; margin-top: 20px;}
+.cell { width: 50px; height: 50px; border: 1px solid black; display: flex; align-items: center; justify-content: center;}
+.player { background-color: lightgreen; }
+button { margin-top: 20px; padding: 10px; font-size: 16px;}
+</style>
+</head>
+
+<body>
+
+<h1>ÁlgebraManía 🎲</h1>
+<p>Lanza el dado y responde correctamente para avanzar.</p>
+
+<div class="board" id="board"></div>
+
+<button onclick="rollDice()">Lanzar dado 🎲</button>
+
+<p id="question"></p>
+<input type="text" id="answer" placeholder="Tu respuesta">
+<button onclick="checkAnswer()">Responder</button>
+
+<script>
+let position = 0;
+let diceValue = 0;
+
+let questions = [
+{q:"2x + 3x =", a:"5x"},
+{q:"6y - 2y =", a:"4y"},
+{q:"3x × 2x =", a:"6x2"},
+{q:"8x ÷ 2 =", a:"4x"},
+{q:"Tipo de x + 2 =", a:"binomio"},
+{q:"Tipo de 5x =", a:"monomio"},
+{q:"Tipo de x2 + 2x + 1 =", a:"trinomio"}
+];
+
+let currentQuestion;
+
+let board = document.getElementById("board");
+
+for(let i=0;i<30;i++){
+let cell=document.createElement("div");
+cell.classList.add("cell");
+cell.id="cell"+i;
+cell.innerText=i+1;
+board.appendChild(cell);
+}
+
+function rollDice(){
+diceValue = Math.floor(Math.random()*6)+1;
+position += diceValue;
+
+if(position>29) position=29;
+
+showQuestion();
+updateBoard();
+}
+
+function showQuestion(){
+currentQuestion = questions[Math.floor(Math.random()*questions.length)];
+document.getElementById("question").innerText=currentQuestion.q;
+}
+
+function checkAnswer(){
+let userAnswer=document.getElementById("answer").value.toLowerCase();
+
+if(userAnswer==currentQuestion.a){
+alert("¡Correcto! 🎉");
+}else{
+alert("Incorrecto ❌ Retrocedes 2 casillas");
+position -=2;
+if(position<0) position=0;
+}
+
+updateBoard();
+document.getElementById("answer").value="";
+}
+
+function updateBoard(){
+for(let i=0;i<30;i++){
+document.getElementById("cell"+i).classList.remove("player");
+}
+document.getElementById("cell"+position).classList.add("player");
+
+if(position==29){
+alert("¡Ganaste el juego! 🏆");
+}
+}
+</script>
+
+</body>
+</html>
